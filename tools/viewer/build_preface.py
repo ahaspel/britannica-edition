@@ -8,7 +8,7 @@ Reads `data/raw/wikisource/vol_01/vol01-page{0010..0023}.json` and emits a
 fully static `tools/viewer/preface.html` — same shell as the ancillary
 pages, with the body, TOC, and footnotes pre-rendered.
 
-The wikitext → HTML step is `ancillary_render.render_pages` — the SAME
+The wikitext → HTML step is `wikikit.render.ancillary.render_pages` — the SAME
 preprocess → walker → renderer the corpus goes through.  This file owns
 only what is page-specific: which leaves, the per-page corrections, the
 masthead-title drop (the page header already says "Editorial Preface"),
@@ -36,7 +36,7 @@ if (sys.stdout.encoding or "").lower().replace("-", "") != "utf8":
     sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding="utf-8",
                                   errors="replace")
 
-from ancillary_render import footnotes_html, render_pages  # noqa: E402
+from wikikit.render.ancillary import footnotes_html, render_pages  # noqa: E402
 from wikikit.source_pages import load_pages
 
 VOL = 1

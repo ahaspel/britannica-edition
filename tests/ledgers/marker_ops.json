@@ -1,8 +1,7 @@
 {
  "owners": {
   "src/eb1911/boundaries.py": "EB1911 article-heading scan («B»)",
-  "src/eb1911/plates.py": "EB1911 plate-title projection (strips «B»/«I» from a heading field)",
-  "tools/viewer/ancillary_render.py": "ancillary page policy"
+  "src/eb1911/plates.py": "EB1911 plate-title projection (strips «B»/«I» from a heading field)"
  },
  "py_globs": [
   "src/**/*.py",

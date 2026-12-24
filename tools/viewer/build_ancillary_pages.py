@@ -6,7 +6,7 @@ Produces:
   tools/viewer/ancillary-abbreviations.html    (from vol29_ancillary.json)
 
 The WIKITEXT page (Prefatory Note) renders through
-`ancillary_render.render_pages` — the same preprocess → walker → renderer
+`wikikit.render.ancillary.render_pages` — the same preprocess → walker → renderer
 the corpus goes through (it used to own a private regex chain with a
 catch-all `{{…}}` strip and a bare `.replace("}}","")`; sweeper-campaign
 item K1).  The two vol-29 pages are VISION-OCR transcriptions — a different
@@ -28,7 +28,7 @@ if (sys.stdout.encoding or "").lower().replace("-", "") != "utf8":
     sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding="utf-8",
                                   errors="replace")
 
-from ancillary_render import footnotes_html, render_pages
+from wikikit.render.ancillary import footnotes_html, render_pages
 from vision_text import _vision_to_html
 from build_preface import build_toc_html
 from wikikit.source_pages import load_pages
