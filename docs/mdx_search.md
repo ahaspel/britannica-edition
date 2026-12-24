@@ -120,7 +120,7 @@ alternative names are matching data, never duplicate displayed results.
   then a folded title/body substring gate. This is not a simple title-only
   substring scan. In particular, do not claim copying `titleRank` alone
   reproduces full-name or full-text behavior.
-- `tools/pipeline/index_search_ec2.py` indexes canonical article IDs, titles,
+- `wikikit/site/index_search.py` indexes canonical article IDs, titles,
   plain body text, contributors and locations. Reuse `load_corpus` and
   `markers_to_text` if an offline index is needed.
 - The existing MDX stable article keys provide exact destinations. Search

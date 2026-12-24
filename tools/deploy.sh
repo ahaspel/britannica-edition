@@ -172,17 +172,19 @@ echo "  Indexing search (via EC2)..."
 EC2_HOST="ec2-44-222-119-72.compute-1.amazonaws.com"
 EC2_KEY="${EC2_KEY:-D:/work/web/cloudinstall/britannica11.pem}"
 # Ship the indexer AND markers.py (pure-stdlib) so the EC2 copies match the
-# repo and index_search_ec2.py imports the SAME marker->text converter the
+# repo and index_search.py imports the SAME marker->text converter the
 # export uses — one definition, no drifting EC2 copy of the strip logic.
-# markers.py is the ENGINE's: ask the installed wikikit where it lives.
+# Both are the ENGINE's: ask the installed wikikit where they live.
 MARKERS_PY=$(uv run python -c "import wikikit.markers as m; print(m.__file__)")
 : "${MARKERS_PY:?cannot locate wikikit.markers}"
+INDEXER_PY="$(dirname "$MARKERS_PY")/site/index_search.py"
+[ -f "$INDEXER_PY" ] || { echo "no $INDEXER_PY"; exit 1; }
 scp -i "$EC2_KEY" \
-  tools/pipeline/index_search_ec2.py \
+  "$INDEXER_PY" \
   "$MARKERS_PY" \
   ec2-user@"$EC2_HOST":~/
 ssh -i "$EC2_KEY" ec2-user@"$EC2_HOST" \
-  "aws s3 sync s3://britannica11.org/data/articles/ ~/articles/ --delete --quiet && MEILI_MASTER_KEY=\"\$(cat ~/.meili_master_key)\" python3 ~/index_search_ec2.py"
+  "aws s3 sync s3://britannica11.org/data/articles/ ~/articles/ --delete --quiet && MEILI_MASTER_KEY=\"\$(cat ~/.meili_master_key)\" MEILI_INDEX=articles python3 ~/index_search.py"
 
 echo "  Deploy complete. [$(elapsed)]"
 
