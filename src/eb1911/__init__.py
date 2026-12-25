@@ -198,6 +198,7 @@ EB1911 = Corpus(
         "templates/mdx_about.html", "templates/mdx_help_sample.html",
         "mdx_phrases.json", "reference_link_overrides.json",
         "templates/scan_page.md",
+        "templates/dataset_card.md", "templates/dataset_schema.json", "templates/license.txt",
     }),
     site="https://britannica11.org",
     short_name="Britannica 11",
@@ -208,6 +209,9 @@ EB1911 = Corpus(
     source_url="https://en.wikisource.org/wiki/1911_Encyclop%C3%A6dia_Britannica",
     search_name="Britannica title search",
     concept_doi="10.5281/zenodo.22072145",
+    dataset_name="encyclopaedia-britannica-11th-edition",
+    search_example="waterloo cavalry",
+    topics=True,                     # the vol. 29 classified index
     cover_volumes=frozenset({1}),
     derived_dir="data/derived",
     images_dir="data/images",

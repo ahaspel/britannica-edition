@@ -88,7 +88,7 @@ def test_search_content_keys_are_readable_and_stable_links_still_resolve():
     assert article_key("one") not in transformed
     assert all(not key.startswith("EB1911:") for key in transformed)
     assert entry_url("THUCYDIDES", "history") in transformed["Jump"]
-    validate(transformed, {"britannica.css": b""})
+    validate(transformed, {"eb1911.css": b""})
 
 
 def test_person_keeps_the_book_title_and_the_natural_name_reaches_it():
@@ -109,7 +109,7 @@ def test_person_keeps_the_book_title_and_the_natural_name_reaches_it():
 
 
 def test_validator_rejects_missing_fragments_alias_cycles_and_assets():
-    resources = {"britannica.css": b""}
+    resources = {"eb1911.css": b""}
     entries = {"one": wrap('<a href="entry://two#section-history">go</a>'), "two": wrap('<p id="section-history">text</p>')}
     assert validate(entries, resources)["internal_links"] == 1
     entries["two"] = wrap("text")
@@ -136,7 +136,7 @@ def test_known_missing_source_link_is_visible_and_repaired_source_retires_except
     issues = mark_unavailable(entries)
     assert len(issues) == 1
     assert "Oil Testing" in entries[key] and "[source link unavailable]" in entries[key]
-    assert validate(entries, {"britannica.css": b""})["internal_links"] == 0
+    assert validate(entries, {"eb1911.css": b""})["internal_links"] == 0
     repaired = {key: wrap(link + '<h2 id="section-oil-testing">Oil Testing</h2>')}
     assert mark_unavailable(repaired) == []
     assert link in repaired[key]
@@ -148,7 +148,7 @@ def test_new_missing_source_link_still_fails():
     entries = {key: wrap('<a href="' + entry_url(key, "new-missing-section") + '">New problem</a>')}
     assert mark_unavailable(entries) == []
     with pytest.raises(ValueError, match="Missing fragment"):
-        validate(entries, {"britannica.css": b""})
+        validate(entries, {"eb1911.css": b""})
 
 
 def test_reference_aliases_preserve_ambiguity_and_exclude_display_and_sections():
@@ -174,7 +174,7 @@ def test_reference_aliases_preserve_ambiguity_and_exclude_display_and_sections()
 def test_mdx_mdd_roundtrip_unicode_alias_and_binary_resource(tmp_path: Path):
     pytest.importorskip("mdict_utils")
     entries = {"ABĀBDA": wrap('<p id="x">α &amp; β</p><img src="image.png">'), "ababda": "@@@LINK=ABĀBDA"}
-    resources = {"image.png": b"\x89PNG\r\n\x1a\n\x00binary", "britannica.css": b".eb1911 {color:inherit}"}
+    resources = {"image.png": b"\x89PNG\r\n\x1a\n\x00binary", "eb1911.css": b".eb1911 {color:inherit}"}
     compile_package(tmp_path, entries, resources, "sample")
     assert (tmp_path / "sample.mdx").stat().st_size > 0
     # Compilation closes SQLite handles even on Windows; another build can

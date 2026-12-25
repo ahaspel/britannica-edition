@@ -118,7 +118,7 @@ try {
     const result = await evaluate(`JSON.stringify({title:document.querySelector('.eb1911 h1').textContent,
       images:[...document.querySelectorAll('.eb1911 img')].map(i=>({src:i.src,width:i.naturalWidth})),
       svg:document.querySelectorAll('.eb1911 svg').length,tables:document.querySelectorAll('.eb1911 table').length,
-      stylesheet:[...document.querySelectorAll('link')].some(l=>l.href.endsWith('/britannica.css')&&!!l.sheet)})`);
+      stylesheet:[...document.querySelectorAll('link')].some(l=>l.href.endsWith('/eb1911.css')&&!!l.sheet)})`);
     const data = JSON.parse(result);
     assert.equal(data.svg, (entries[key].match(/<svg\b/g)||[]).length, 'SVG lost in reader');
     assert(data.stylesheet, 'MDD stylesheet failed');
