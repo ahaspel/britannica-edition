@@ -3567,7 +3567,7 @@ rebuild (Rebuild 2) is materializing all of the below.
   dropdown (top-16) and the full page — so they can't diverge.  Fixes zurich↛ZÜRICH
   and PLATOON-above-PLATO; `home.html` gained a `searchClient` (was title-only).
 - **HuggingFace publish is a SEPARATE step** from `deploy.sh`: after a
-  content-changing rebuild, also `uv run python tools/publish_hf.py britannica11/eb1911`.
+  content-changing rebuild, also `./tools/derivatives.sh publish hf`.
 
 **Pending after Rebuild 2:** bracketed forenames in name-match (SAY, [JEAN BAPTISTE]
 LÉON → still bare SAY) + person-broadening (bare surname → the person, now safe under

@@ -133,7 +133,7 @@ publish() {
     hf)
       # The dataset card and files ARE the corpus derivative's download/.
       $STAMP check corpus
-      uv run --with huggingface_hub python tools/publish_hf.py britannica11/eb1911 || {
+      uv run --with huggingface_hub python -m wikikit.export.huggingface --apply || {
         echo "  HuggingFace publish failed.  Auth once with a WRITE token, then rerun just this:" >&2
         echo "    uv run --with huggingface_hub hf auth login   # --force to replace a read-only token" >&2
         echo "    ./tools/derivatives.sh publish hf" >&2

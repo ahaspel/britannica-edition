@@ -210,6 +210,7 @@ EB1911 = Corpus(
     search_name="Britannica title search",
     concept_doi="10.5281/zenodo.22072145",
     dataset_name="encyclopaedia-britannica-11th-edition",
+    dataset_repo="britannica11/eb1911",
     search_example="waterloo cavalry",
     topics=True,                     # the vol. 29 classified index
     cover_volumes=frozenset({1}),
