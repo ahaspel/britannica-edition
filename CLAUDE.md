@@ -49,7 +49,8 @@ deploy.
   `uv run python -m wikikit.diagnostics.check_dedup_candidates` —
   `contributor_aliases.json` keys adjudications by exact name STRING, so any
   change to name shape silently invalidates one.
-- Launch with `nohup … > rebuild_NAME.log 2>&1 &`; never `tee`.
+- Launch with `mkdir -p logs; nohup … > logs/rebuild_NAME.log 2>&1 &`; never `tee`.
+  Every log and before/after table goes in `logs/`, never the top folder.
 
 ## Shell
 

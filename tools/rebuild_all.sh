@@ -48,9 +48,6 @@ set -euo pipefail
 # rebuild mid-flight.  This makes the pipeline robust to its own log output.
 export PYTHONIOENCODING=utf-8
 
-# Truncate the log file so old output doesn't cause confusion
-: > rebuild.log 2>/dev/null || true
-
 # Ensure required services are running
 echo "Checking services..."
 if ! docker ps --format '{{.Names}}' 2>/dev/null | grep -qi postgres; then

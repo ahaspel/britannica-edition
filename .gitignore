@@ -17,7 +17,6 @@ venv/
 .env
 .claude/
 .webserver.pid
-restore.bat
 
 # Temporary tests and docs
 tools/_scratch/
@@ -51,6 +50,7 @@ build/
 # `*.tsv*.epub.sha256` — a pattern matching nothing — which is why both kinds
 # kept surfacing as untracked.)
 *.tsv
+/logs/
 *.epub.sha256
 
 # EPUBCheck, the TEI Consortium-independent validator we gate the books on.
