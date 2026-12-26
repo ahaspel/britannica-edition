@@ -2962,8 +2962,8 @@ a status string.  KDP support ticket ESCALATED (answer promised ~2 days); option
 "no": vol-1 sampler (proven KPF) or 4-6-part series under the proven ceiling
 (≤ ~6,582 articles / ~1,470 images per book).  HN follow-up post: first attempt
 dupe-swallowed (same URL, 3-month-old 353-pt thread), download.html attempt flagged;
-mod email sent, second-chance pool expected.  Store assets: eb1911-cover.jpg
-(portrait/KDP) + eb1911-cover-square.jpg (ink ground/Payhip).  Titlepage count now
+mod email sent, second-chance pool expected.  Store assets: now all in
+`epub/payhip/`, filled by `tools/derivatives.sh` (2026-12-26).  Titlepage count now
 36,691 plain articles (535 plates excluded; user matched all copy to the home page).
 
 **Per-article topic references (user caught the gap):** the site's "In: Category ›

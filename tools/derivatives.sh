@@ -20,6 +20,9 @@
 #   mdx      standard + enhanced MDX editions, then release (publish: by hand)
 #   hf       the HuggingFace dataset mirror of download/    (publish only; needs corpus)
 #
+# THE SHOP'S FILES are in epub/payhip/, under the names a buyer sees, as in the
+# Anthon: sampler, epub and mdx each copy theirs there once built and checked.
+#
 # THE STAMP.  `build` refuses a corpus that fails its rebuild stamp, and records
 # which rebuild each derivative came from (tools/diagnostics/derivative_stamp.py).
 # `publish` refuses a derivative built from any other rebuild, or whose files have
@@ -49,10 +52,31 @@ SAMPLER_VOL=$(uv run python -m wikikit.corpora brand sampler_volume)
 : "${SAMPLER_VOL:?the book names no sampler volume}"
 SAMPLER="epub/${SLUG}-vol$(printf '%02d' "$SAMPLER_VOL").epub"
 COMPLETE="epub/${SLUG}.epub"
+SHOP="epub/payhip"
 S3="s3://britannica11.org/download"
 STAMP="uv run python tools/diagnostics/derivative_stamp.py"
 START=$(date +%s)
 elapsed() { local s=$(( $(date +%s) - START )); printf "%d:%02d" $((s/60)) $((s%60)); }
+
+shop() {   # what goes to Payhip by hand: shop FILE NAME …
+  mkdir -p "$SHOP"
+  while [ $# -gt 0 ]; do
+    cmp -s "$1" "$SHOP/$2" || cp -p "$1" "$SHOP/$2"
+    echo "  $SHOP/$2"
+    shift 2
+  done
+}
+shop_files() {
+  case $1 in
+    sampler) shop "$SAMPLER" Encyclopaedia-Britannica-11th-Edition-Volume-1.epub \
+                  data/epub_cover_volume.jpg cover-volume-1.jpg ;;
+    epub)    shop "$COMPLETE" Encyclopaedia-Britannica-11th-Edition.epub \
+                  data/epub_cover.jpg cover.jpg ;;
+    mdx)     shop mdx/releases/Britannica11-MDX.zip Britannica11-MDX.zip \
+                  mdx/releases/Britannica11-Enhanced-Windows.zip Britannica11-Enhanced-Windows.zip \
+                  mdx/releases/README.md README.md ;;
+  esac
+}
 
 build() {
   local n=$1
@@ -83,17 +107,21 @@ build() {
       uv run python -m wikikit.epub.build --volume "$SAMPLER_VOL" --out "$SAMPLER"
       ./tools/check_epub.sh "$SAMPLER"
       sha256sum "$SAMPLER" | awk '{print $1}' > "$SAMPLER.sha256"
-      $STAMP record sampler "$SAMPLER" "$SAMPLER.sha256" ;;
+      $STAMP record sampler "$SAMPLER" "$SAMPLER.sha256"
+      shop_files sampler ;;
     epub)
       mkdir -p epub
       uv run python -m wikikit.epub.build --all --out "$COMPLETE"
       ./tools/check_epub.sh "$COMPLETE"
-      $STAMP record epub "$COMPLETE" ;;
+      sha256sum "$COMPLETE" | awk '{print $1}' > "$COMPLETE.sha256"
+      $STAMP record epub "$COMPLETE"
+      shop_files epub ;;
     mdx)
       uv run python -m wikikit.mdx.build --all --output mdx/complete
       uv run python -m wikikit.mdx.build --all --native-search --output mdx/complete-enhanced
       uv run python -m wikikit.mdx.release
-      $STAMP record mdx mdx/releases/* ;;
+      $STAMP record mdx mdx/releases/*
+      shop_files mdx ;;
     hf)
       echo "  (nothing to build: hf publishes the corpus derivative's download/)" ;;
   esac
@@ -126,10 +154,10 @@ publish() {
       $STAMP check epub
       # The Payhip complete edition is FOUR files: this EPUB and the mdx step's
       # two archives + README.  Uploaded by hand.
-      echo "  Payhip, by hand: $COMPLETE" ;;
+      echo "  Payhip, by hand:"; shop_files epub ;;
     mdx)
       $STAMP check mdx
-      echo "  Payhip, by hand: mdx/releases/Britannica11-MDX.zip, mdx/releases/Britannica11-Enhanced-Windows.zip, mdx/releases/README.md" ;;
+      echo "  Payhip, by hand:"; shop_files mdx ;;
     hf)
       # The dataset card and files ARE the corpus derivative's download/.
       $STAMP check corpus
