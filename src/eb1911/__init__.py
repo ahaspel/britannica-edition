@@ -193,7 +193,7 @@ EB1911 = Corpus(
         "xref_adjudications.json", "maps.json", "link_exceptions.json",
         "genealogy_images.json", "mdx_sample.json", "tei_odd.xml",
         "templates/tei_readme.md", "templates/tei_source.xml",
-        "templates/tei_corpus_source.xml", "epub_cover.jpg",
+        "templates/tei_corpus_source.xml", "epub_cover.jpg", "epub_cover_volume.jpg",
         "templates/mdx_description.html", "templates/mdx_description_sample.html",
         "templates/mdx_about.html", "templates/mdx_help_sample.html",
         "mdx_phrases.json", "reference_link_overrides.json",
