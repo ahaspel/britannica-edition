@@ -8,7 +8,7 @@ Saves cropped images to data/derived/images/ with deterministic names:
     djvu_vol{NN}_page{NNNN}_crop{N}.jpg
 
 Rate limiting: 3s between requests, 1-hour sleep on 429 (matches
-fetch_wikisource_pages.py and download_images.py).
+wikikit.pipeline.fetch_wikisource_pages and download_images.py).
 
 Usage:
     python tools/download_djvu_crops.py [--delay SECONDS]

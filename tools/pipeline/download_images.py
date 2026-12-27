@@ -68,7 +68,7 @@ def _cooldown_if_needed(request_count: int) -> int:
     return request_count
 
 
-RATE_LIMIT_WAIT = 3600  # 1 hour, matches fetch_wikisource_pages.py
+RATE_LIMIT_WAIT = 3600  # 1 hour
 
 
 def _download_with_retry(url: str, local_path: Path, local_name: str,

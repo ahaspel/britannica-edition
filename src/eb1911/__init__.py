@@ -9,6 +9,7 @@ from __future__ import annotations
 import importlib
 
 from wikikit.corpora import Corpus
+from wikikit.xrefs.cues import after, before
 from wikikit.scan.vocabulary import Construct
 
 # --- how many scanned pages each volume has ----------------------------------
@@ -73,6 +74,23 @@ _ARTICLE_PAGES: dict[int, tuple[int, int]] = {
 }
 
 
+# --- how the book refers to its own articles ------------------------------------
+# "Aristotle (q.v.)"; "see Aristotle"; and, before a name in small capitals
+# only, the wordier pointers: "the article PROJECTION", "treated under ELEMENT".
+# The small capitals are the reference's mark there, the words only say which
+# way it points; in plain text ("The article was manufactured") they mean nothing.
+
+_REFERENCE_CUES = (
+    *before("(q.v.)"),
+    *after("see", "see also", "cf.", "compare"),
+    *after("q.v.", "q.v. under", "the article", "our article",
+           *(f"{word} {place}" for place in ("under", "in") for word in (
+               "treated", "discussed", "described", "dealt with", "given", "considered",
+               "noticed", "explained", "mentioned", "further", "also", "fully")),
+           small_caps=True),
+)
+
+
 # --- the hooks: the book's rules, imported on call ------------------------------
 # The profile is read by every tool that asks where the book's files live, and
 # none of those should load the heading classifier to find out.  Importing on
@@ -100,6 +118,7 @@ EB1911 = Corpus(
     raw_dir="wikisource",
     # Where articles start: a caps-set bold headword at a block start.
     article_starts=_hook("eb1911.boundaries", "article_starts"),
+    reference_cues=_REFERENCE_CUES,
     # Plates: an unpaginated leaf carrying an image; "AEGEAN CIVILIZATION, PLATE I".
     is_plate=_hook("eb1911.plates", "is_plate"),
     plate_title=_hook("eb1911.plates", "plate_title"),
