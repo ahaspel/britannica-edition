@@ -32,8 +32,12 @@ about a source that made no such claim.
 
 Presentational distinctions the source does make — small caps, centring, floats,
 rules — are carried with `@rendition`, declared once per document in `tagsDecl`.
-Mathematics is `<formula notation="TeX">`. Tables, figures, footnotes and
-cross-references are encoded structurally rather than as prose.
+Mathematics is `<formula notation="TeX">`; a displayed equation is
+`<seg type="equation">`, with its printed number in `@n`. Tables, figures,
+footnotes and cross-references are encoded structurally rather than as prose. A
+cross-reference names the other article's file and an identifier in it, as
+`<ref target="22-0987-b3f68e.xml#a22-0987-b3f68e">`, so it resolves while the
+files stay together.
 
 ## Provenance has three parties, and they are distinguished
 
