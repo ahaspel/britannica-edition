@@ -319,6 +319,7 @@ PAGE_TEMPLATE = """\
 %%BODY%%
     </div>
   </div>
+  <!-- imprint -->
 </div>
 <script src="/gc-gate.js"></script>
 <script data-goatcounter="https://britannica11.goatcounter.com/count" async src="//gc.zgo.at/count.js" onload="if(window.__gcReady)__gcReady()"></script>

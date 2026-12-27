@@ -179,12 +179,21 @@
     }
 
     .hero img {
-      max-height: 75vh;
+      /* the page does not scroll: leave room for the lines around the picture */
+      max-height: min(75vh, calc(100vh - 240px));
+      flex-shrink: 0;
       max-width: 100%;
       object-fit: contain;
       border: 1px solid var(--border);
       border-radius: 2px;
       box-shadow: 0 2px 12px rgba(0,0,0,0.1);
+    }
+
+    .hero a { text-decoration: none; }
+    .hero a:hover { text-decoration: underline; }
+
+    @media (max-height: 700px) {
+      .hero img { max-height: 75vh; }
     }
 
     .hero-caption {
@@ -221,6 +230,7 @@
     <div class="hero-divider">&#x223C;&#x25C6;&#x223C;</div>
     <img src="title_page.jpg" alt="Title page of the Encyclop&aelig;dia Britannica, 11th Edition, Volume I (1910)" />
     <div class="hero-caption" id="caption">Fully searchable, cross-referenced, and annotated</div>
+    <!-- imprint -->
   </div>
   <script>
     const DATA_BASE = "/data/articles";

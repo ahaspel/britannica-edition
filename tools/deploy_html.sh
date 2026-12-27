@@ -4,8 +4,11 @@
 # for the invalidation.
 #
 # Usage:
-#   tools/deploy_html.sh tools/viewer/about.html
-#   tools/deploy_html.sh tools/viewer/about.html tools/viewer/ancillary.html
+#   uv run python -m wikikit.site.build      # assembles data/derived/site/
+#   tools/deploy_html.sh data/derived/site/about.html data/derived/site/home.html
+#
+# Send the ASSEMBLED page, never the one in tools/viewer/: that one still has its
+# `<!-- imprint -->` mark where the Reference Room line goes.
 #
 # Each file is uploaded to the bucket root at its basename (e.g. about.html).
 
@@ -23,6 +26,10 @@ paths_json=""
 for f in "$@"; do
   if [[ ! -f "$f" ]]; then
     echo "not a file: $f" >&2
+    exit 1
+  fi
+  if grep -q '<!-- imprint -->' "$f"; then
+    echo "$f is not assembled: send data/derived/site/$(basename "$f")" >&2
     exit 1
   fi
   base="$(basename "$f")"
