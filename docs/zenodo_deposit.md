@@ -1,6 +1,8 @@
 # Zenodo deposit — the TEI edition
 
-**Status: 2026.7 published 2026-11-08**, DOI `10.5281/zenodo.24061248`,
+**Status: 2026.8 published 2026-12-27**, DOI `10.5281/zenodo.25688549`,
+against `tei-2026.8` (the tag is on both repositories).  2026.7 was published
+2026-11-08, DOI `10.5281/zenodo.24061248`,
 against `tei-2026.7` (britannica `7cd42e9`, wikikit `df2a6e7` — the engine has
 its own repository since 2026-09-29, so the tree is the pair).  2026.6 was
 published 2026-11-06 as `10.5281/zenodo.24014983` against `tei-2026.6`
@@ -33,6 +35,20 @@ the one the website should cite.
 | **version** — 2026.5 | `10.5281/zenodo.23426594` (published 2026-10-16, against `tei-2026.5` = `d04703d`) |
 | **version** — 2026.6 | `10.5281/zenodo.24014983` (published 2026-11-06, against `tei-2026.6` = `e33a92d`) |
 | **version** — 2026.7 | `10.5281/zenodo.24061248` (published 2026-11-08, against `tei-2026.7` = britannica `7cd42e9` + wikikit `df2a6e7`) |
+| **version** — 2026.8 | `10.5281/zenodo.25688549` (published 2026-12-27, against `tei-2026.8` in both repositories) |
+
+2026.8's file: `eb1911-tei.tar.gz`, 105,722,721 bytes,
+`md5:0e166d57ea05101b839f36fd42fca333` (SHA-256 `36e5c843…d239de7eb`) — verified
+2026-12-27 as the live record's only file, identical to our build and to the copy
+at britannica11.org/download/; version, licence, creator with ORCID and the four
+related identifiers as before.  Warranted by criteria 1 and 2, and by a fault: the
+comparison with 2026.7 found that EVERY version since 2026.1 printed each link's
+target beside its text ("Marduk|Marduk") and pointed it at an id no document had;
+that some 200 articles printed table, verse and note codes as text; that numbered
+equations printed "59»"; and that notes on headings were dropped.  The schema
+accepted all of it.  `tei_validate` now reads links, notes, tables and codes back
+against the article, so compare a new bundle with the last deposit BEFORE
+depositing, and read what changed.  Inventory unchanged (37,225, all valid).
 
 2026.7's file: `eb1911-tei.tar.gz`, 105,806,202 bytes,
 `md5:ab022fe6849592396c3253888ff4664d` (SHA-256 `ad471e02…d155ff755`) — verified
