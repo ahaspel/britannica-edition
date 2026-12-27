@@ -165,6 +165,7 @@ def _render(text, resolver):
         # Signature formatting
         raw = re.sub(r"^::", "&emsp;&emsp;", raw)
         raw = re.sub(r"^:", "&emsp;", raw)
+        raw = re.sub(r"\s+::\s*", "&emsp;", raw)          # inside a line: a gap
 
         # Drop cap on first paragraph
         if is_first_para:
