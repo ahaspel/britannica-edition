@@ -2211,6 +2211,32 @@
       "should_title": "JOHN VI. or V",
       "key": "JOHN V",
       "only_here": true
+    },
+    {
+      "source": "20-0895-dd33a0",
+      "src_title": "PARLEMENT",
+      "target": "LA ROCHE FLAVIN",
+      "verdict": "wrong",
+      "basis": "La Roche-Flavin, the author cited; LA ROCHE is another family. No article: no link.",
+      "by": "user",
+      "session": "2026-12-27 authors bound to places",
+      "shape": "see window",
+      "should": null,
+      "should_title": null,
+      "key": "LA ROCHE FLAVIN"
+    },
+    {
+      "source": "26-0086-36a603",
+      "src_title": "SUMATRA",
+      "target": "BRAU DE SAINT POL LIAS",
+      "verdict": "wrong",
+      "basis": "Brau de Saint-Pol Lias, the author cited; not the town ST POL-DE-LÉON. No article: no link.",
+      "by": "user",
+      "session": "2026-12-27 authors bound to places",
+      "shape": "see window",
+      "should": null,
+      "should_title": null,
+      "key": "BRAU DE SAINT POL LIAS"
     }
   ],
   "_policy": {
