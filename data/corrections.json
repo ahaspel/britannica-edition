@@ -942,14 +942,14 @@
  "28:939": [
   {
    "from": "{{sic|dryest}}",
-   "to": "{{SIC|dryest}}"
+   "to": "dryest"
   }
  ],
  "_25:189_note": "SKELETON: the same transcription slip as 28:939, and here the two positional arguments make the intent unmistakable — that is the `{{SIC|as-printed|correction}}` shape typed against the blank lowercase template. Without this, 'girdle' vanishes from 'connexion with the shoulder girdle'.",
  "25:189": [
   {
    "from": "{{sic|girdle|girdle.}}",
-   "to": "{{SIC|girdle|girdle.}}"
+   "to": "girdle."
   }
  ],
  "_28:612_note": "WHISKY INSURRECTION, THE: the OCR reads the headword's comma as a full stop ('WHISKY INSURRECTION. THE,'), which the title follows. The book's form — and our scan transcription's, live until this page was withdrawn as a crossing page (2026-10-12) — is 'WHISKY INSURRECTION, THE,'.",
@@ -1664,6 +1664,11 @@
    "from": "diderivatives of benzene. It forms white",
    "to": "of benzene. It forms white",
    "why": "a word broken over the page, its second half plain where Wikisource marks only the first: whole on the page it starts on"
+  },
+  {
+   "from": " xiii.\n1-10 {{SIC|amd|and}} 11-16, Deut",
+   "to": " xiii.\n1-10 and 11-16, Deut",
+   "why": "the book's own misprint, corrected (marked by Wikisource)"
   }
  ],
  "24:317": [
@@ -1713,6 +1718,443 @@
    "from": "Hartpole Lecky||Mr Lecky]]",
    "to": "Hartpole Lecky|Mr Lecky]]",
    "why": "a stray bar in the link"
+  }
+ ],
+ "1:666": [
+  {
+   "from": "function be {{SIC|symboilized|symbolized}} by <math>(\\",
+   "to": "function be symbolized by <math>(\\",
+   "why": "the book's own misprint, corrected (marked by Wikisource)"
+  },
+  {
+   "from": "n (''vide'' {{SIC|”|“}}Memoir on Sy",
+   "to": "n (''vide'' “Memoir on Sy",
+   "why": "the book's own misprint, corrected (marked by Wikisource)"
+  }
+ ],
+ "1:774": [
+  {
+   "from": "ike '''𐩦''' {{SIC|or|for}} the Phoenic",
+   "to": "ike '''𐩦''' for the Phoenic",
+   "why": "the book's own misprint, corrected (marked by Wikisource)"
+  }
+ ],
+ "4:77": [
+  {
+   "from": "onsiderable {{SIC|porportion|proportion}} of the 19,8",
+   "to": "onsiderable proportion of the 19,8",
+   "why": "the book's own misprint, corrected (marked by Wikisource)"
+  }
+ ],
+ "4:147": [
+  {
+   "from": " entitled ''{{SIC|Histoire|Historie}} cirkevni'' ",
+   "to": " entitled ''Historie cirkevni'' ",
+   "why": "the book's own misprint, corrected (marked by Wikisource)"
+  },
+  {
+   "from": " by Dr Jos. {{SIC|Jirěcek|Jireček}}.\n\nAfter the",
+   "to": " by Dr Jos. Jireček.\n\nAfter the",
+   "why": "the book's own misprint, corrected (marked by Wikisource)"
+  },
+  {
+   "from": "s are his ''{{SIC|Dejepes literatury česka|Dějepis literatury české}}'' (history ",
+   "to": "s are his ''Dějepis literatury české'' (history ",
+   "why": "the book's own misprint, corrected (marked by Wikisource)"
+  }
+ ],
+ "4:148": [
+  {
+   "from": "s ''Dějepis {{SIC|miěsta|města}} Prahy'' (hi",
+   "to": "s ''Dějepis města Prahy'' (hi",
+   "why": "the book's own misprint, corrected (marked by Wikisource)"
+  }
+ ],
+ "5:281": [
+  {
+   "from": "{PR}</math> {{SIC|by|be}} <math>y</ma",
+   "to": "{PR}</math> be <math>y</ma",
+   "why": "the book's own misprint, corrected (marked by Wikisource)"
+  }
+ ],
+ "5:619": [
+  {
+   "from": "d, suffered {{SIC|martydom|martyrdom}}, ''c''. 230",
+   "to": "d, suffered martyrdom, ''c''. 230",
+   "why": "the book's own misprint, corrected (marked by Wikisource)"
+  }
+ ],
+ "6:22": [
+  {
+   "from": "f 1772 near {{SIC|Purmea|Purnea}}, Tirhut and",
+   "to": "f 1772 near Purnea, Tirhut and",
+   "why": "the book's own misprint, corrected (marked by Wikisource)"
+  },
+  {
+   "from": " Tirhut and {{SIC|Dinapur|Dinajpur}}, and its cu",
+   "to": " Tirhut and Dinajpur, and its cu",
+   "why": "the book's own misprint, corrected (marked by Wikisource)"
+  }
+ ],
+ "6:376": [
+  {
+   "from": "llegrin has {{SIC|acertained|ascertained}} the female ",
+   "to": "llegrin has ascertained the female ",
+   "why": "the book's own misprint, corrected (marked by Wikisource)"
+  }
+ ],
+ "6:517": [
+  {
+   "from": "Cleveland’s {{SIC|peoms|poems}} see J. M. B",
+   "to": "Cleveland’s poems see J. M. B",
+   "why": "the book's own misprint, corrected (marked by Wikisource)"
+  }
+ ],
+ "6:547": [
+  {
+   "from": "sted by his {{SIC|serivice|service}} as governor",
+   "to": "sted by his service as governor",
+   "why": "the book's own misprint, corrected (marked by Wikisource)"
+  }
+ ],
+ "6:645": [
+  {
+   "from": " of a great {{SIC|commerical|commercial}} disaster wh",
+   "to": " of a great commercial disaster wh",
+   "why": "the book's own misprint, corrected (marked by Wikisource)"
+  }
+ ],
+ "7:333": [
+  {
+   "from": "comes sacri {{SIC|partrimonii|patrimonii}}}}''; but th",
+   "to": "comes sacri patrimonii}}''; but th",
+   "why": "the book's own misprint, corrected (marked by Wikisource)"
+  }
+ ],
+ "7:745": [
+  {
+   "from": "rother John {{SIC|Blakoslav|Blahoslav}}, wrote in 1",
+   "to": "rother John Blahoslav, wrote in 1",
+   "why": "the book's own misprint, corrected (marked by Wikisource)"
+  },
+  {
+   "from": "zef Šafárik|{{SIC|Šafařek|Šafařík}}]], and many",
+   "to": "zef Šafárik|Šafařík]], and many",
+   "why": "the book's own misprint, corrected (marked by Wikisource)"
+  }
+ ],
+ "7:746": [
+  {
+   "from": "'Historicka {{SIC|Uluonice|Mluvnice}} Jazyka česk",
+   "to": "'Historicka Mluvnice Jazyka česk",
+   "why": "the book's own misprint, corrected (marked by Wikisource)"
+  }
+ ],
+ "8:108": [
+  {
+   "from": "t Tremblay ({{SIC|Île-et-Vilaine|Ille-et-Vilaine}}) on the 14t",
+   "to": "t Tremblay (Ille-et-Vilaine) on the 14t",
+   "why": "the book's own misprint, corrected (marked by Wikisource)"
+  }
+ ],
+ "9:839": [
+  {
+   "from": "e principal {{SIC|symptons|symptoms}} of chronic ",
+   "to": "e principal symptoms of chronic ",
+   "why": "the book's own misprint, corrected (marked by Wikisource)"
+  },
+  {
+   "from": "s partly in {{SIC|rhymned|rhymed}} heroic vers",
+   "to": "s partly in rhymed heroic vers",
+   "why": "the book's own misprint, corrected (marked by Wikisource)"
+  }
+ ],
+ "11:610": [
+  {
+   "from": "; they also {{SIC|surrounding|surrounded}} \nthe exerci",
+   "to": "; they also surrounded \nthe exerci",
+   "why": "the book's own misprint, corrected (marked by Wikisource)"
+  }
+ ],
+ "11:672": [
+  {
+   "from": "of sediment\n{{SIC|much|might}}, on certain",
+   "to": "of sediment\nmight, on certain",
+   "why": "the book's own misprint, corrected (marked by Wikisource)"
+  }
+ ],
+ "12:61": [
+  {
+   "from": "1, 11,529), {{SIC|as|is}} the princip",
+   "to": "1, 11,529), is the princip",
+   "why": "the book's own misprint, corrected (marked by Wikisource)"
+  }
+ ],
+ "12:454": [
+  {
+   "from": "The revenue\n{{SIC|accuring|accruing}} to the gove",
+   "to": "The revenue\naccruing to the gove",
+   "why": "the book's own misprint, corrected (marked by Wikisource)"
+  }
+ ],
+ "14:19": [
+  {
+   "from": "dited by W.\n{{SIC|Flojšhaus|Flajšhans}} (Prague, 19",
+   "to": "dited by W.\nFlajšhans (Prague, 19",
+   "why": "the book's own misprint, corrected (marked by Wikisource)"
+  }
+ ],
+ "14:234": [
+  {
+   "from": "-larger|IBN {{SIC|HISHĀN|HISHĀM}}—IBN QUTAIBA",
+   "to": "-larger|IBN HISHĀM—IBN QUTAIBA",
+   "why": "the book's own misprint, corrected (marked by Wikisource)"
+  }
+ ],
+ "15:300": [
+  {
+   "from": "ckstern|von {{SIC|Wemckstern|Wenckstern}}]]’s\n''Bibli",
+   "to": "ckstern|von Wenckstern]]’s\n''Bibli",
+   "why": "the book's own misprint, corrected (marked by Wikisource)"
+  }
+ ],
+ "15:817": [
+  {
+   "from": "published ''{{SIC|Euten|Enten}}—Eller'' (''",
+   "to": "published ''Enten—Eller'' (''",
+   "why": "the book's own misprint, corrected (marked by Wikisource)"
+  }
+ ],
+ "15:971": [
+  {
+   "from": "ek naar het {{SIC|onstaan|ontstaan}} en de verza",
+   "to": "ek naar het ontstaan en de verza",
+   "why": "the book's own misprint, corrected (marked by Wikisource)"
+  }
+ ],
+ "16:173": [
+  {
+   "from": "rived at by {{SIC|Jean le Rond, d’Alembert|Jean le Rond d'Alembert}} and Leonhar",
+   "to": "rived at by Jean le Rond d'Alembert and Leonhar",
+   "why": "the book's own misprint, corrected (marked by Wikisource)"
+  }
+ ],
+ "16:519": [
+  {
+   "from": "{{sc|Jeanne {{SIC|Lapanze|Lapauze}}}},\n''née'' ",
+   "to": "{{sc|Jeanne Lapauze}},\n''née'' ",
+   "why": "the book's own misprint, corrected (marked by Wikisource)"
+  }
+ ],
+ "18:310": [
+  {
+   "from": " storm areas{{SIC| |.}} The horizon",
+   "to": " storm areas. The horizon",
+   "why": "the book's own misprint, corrected (marked by Wikisource)"
+  }
+ ],
+ "18:312": [
+  {
+   "from": "es can offer{{SIC| |.}} It would be",
+   "to": "es can offer. It would be",
+   "why": "the book's own misprint, corrected (marked by Wikisource)"
+  },
+  {
+   "from": "asurements. {{SIC|theory|Theory}} can be conf",
+   "to": "asurements. Theory can be conf",
+   "why": "the book's own misprint, corrected (marked by Wikisource)"
+  }
+ ],
+ "19:364": [
+  {
+   "from": "each census {{SIC|betweeen|between}} 1850 and 18",
+   "to": "each census between 1850 and 18",
+   "why": "the book's own misprint, corrected (marked by Wikisource)"
+  }
+ ],
+ "20:573": [
+  {
+   "from": "{lang|es|La {{SIC|Algería|Alegría}} del Capitán",
+   "to": "{lang|es|La Alegría del Capitán",
+   "why": "the book's own misprint, corrected (marked by Wikisource)"
+  }
+ ],
+ "21:428": [
+  {
+   "from": "lso full of {{SIC|course|coarse}} royalist wi",
+   "to": "lso full of coarse royalist wi",
+   "why": "the book's own misprint, corrected (marked by Wikisource)"
+  }
+ ],
+ "22:725": [
+  {
+   "from": "became more {{SIC|amd|and}} more string",
+   "to": "became more and more string",
+   "why": "the book's own misprint, corrected (marked by Wikisource)"
+  }
+ ],
+ "23:533": [
+  {
+   "from": "time), ''Le {{SIC|Chevalieur|Chevalier}} aux deux ép",
+   "to": "time), ''Le Chevalier aux deux ép",
+   "why": "the book's own misprint, corrected (marked by Wikisource)"
+  }
+ ],
+ "24:497": [
+  {
+   "from": "s of George {{SIC|Whitefleld|Whitefield}}\nScranton (1",
+   "to": "s of George Whitefield\nScranton (1",
+   "why": "the book's own misprint, corrected (marked by Wikisource)"
+  }
+ ],
+ "24:887": [
+  {
+   "from": "ingwall and {{SIC|Wiesdale|Weisdale}} considerabl",
+   "to": "ingwall and Weisdale considerabl",
+   "why": "the book's own misprint, corrected (marked by Wikisource)"
+  }
+ ],
+ "24:888": [
+  {
+   "from": "ine\nbetween {{SIC|Rinas Voe|Ronas Voe}} and Mavis G",
+   "to": "ine\nbetween Ronas Voe and Mavis G",
+   "why": "the book's own misprint, corrected (marked by Wikisource)"
+  },
+  {
+   "from": "n, called\n''{{SIC|moorat|moorit}}'', are the ",
+   "to": "n, called\n''moorit'', are the ",
+   "why": "the book's own misprint, corrected (marked by Wikisource)"
+  }
+ ],
+ "24:889": [
+  {
+   "from": "Magnus Bay. {{SIC|Gruay|Grunay}}, “green\nisl",
+   "to": "Magnus Bay. Grunay, “green\nisl",
+   "why": "the book's own misprint, corrected (marked by Wikisource)"
+  }
+ ],
+ "25:90": [
+  {
+   "from": " ''x'' have {{SIC|beeen}} set for suc",
+   "to": " ''x'' have been set for suc",
+   "why": "the book's own misprint, corrected (marked by Wikisource)"
+  }
+ ],
+ "25:191": [
+  {
+   "from": "ra-scapular {{SIC|notch|notch.}}\n\n{{EB1911 S",
+   "to": "ra-scapular notch.\n\n{{EB1911 S",
+   "why": "the book's own misprint, corrected (marked by Wikisource)"
+  }
+ ],
+ "25:778": [
+  {
+   "from": " Coton Hill {{SIC|intitution|institution}} for the ins",
+   "to": " Coton Hill institution for the ins",
+   "why": "the book's own misprint, corrected (marked by Wikisource)"
+  }
+ ],
+ "25:1009": [
+  {
+   "from": "e honour of {{SIC|kinghthood|knighthood}}. He died in",
+   "to": "e honour of knighthood. He died in",
+   "why": "the book's own misprint, corrected (marked by Wikisource)"
+  },
+  {
+   "from": "cretary for {{SIC|foregin|foreign}} affairs in ",
+   "to": "cretary for foreign affairs in ",
+   "why": "the book's own misprint, corrected (marked by Wikisource)"
+  }
+ ],
+ "25:1018": [
+  {
+   "from": " of supreme {{SIC|reponsibility}} in face of ",
+   "to": " of supreme responsibility in face of ",
+   "why": "the book's own misprint, corrected (marked by Wikisource)"
+  }
+ ],
+ "25:1049": [
+  {
+   "from": "the area of {{SIC|whch}} is 2irRt, \n",
+   "to": "the area of which is 2irRt, \n",
+   "why": "the book's own misprint, corrected (marked by Wikisource)"
+  }
+ ],
+ "26:69": [
+  {
+   "from": "/s}}\nSee A. {{SIC|Tarawelli|Taramelli}} in ''Notizi",
+   "to": "/s}}\nSee A. Taramelli in ''Notizi",
+   "why": "the book's own misprint, corrected (marked by Wikisource)"
+  }
+ ],
+ "26:339": [
+  {
+   "from": "ains twelve {{SIC|prefectual|prefectural}} cities, inc",
+   "to": "ains twelve prefectural cities, inc",
+   "why": "the book's own misprint, corrected (marked by Wikisource)"
+  }
+ ],
+ "26:992": [
+  {
+   "from": "the formula {{SIC|wiil|will}} still hold,",
+   "to": "the formula will still hold,",
+   "why": "the book's own misprint, corrected (marked by Wikisource)"
+  }
+ ],
+ "26:997": [
+  {
+   "from": "er than the\n{{SIC|rididity|rigidity}} modulus, an",
+   "to": "er than the\nrigidity modulus, an",
+   "why": "the book's own misprint, corrected (marked by Wikisource)"
+  }
+ ],
+ "28:142": [
+  {
+   "from": "trade there {{SIC|is is|is}} mostly with",
+   "to": "trade there is mostly with",
+   "why": "the book's own misprint, corrected (marked by Wikisource)"
+  }
+ ],
+ "4:524": [
+  {
+   "from": "e yarrow (''Achilloea{{sic}} millefolium",
+   "to": "e yarrow (''Achillea millefolium",
+   "why": "the book's own misprint, corrected (marked by Wikisource)"
+  }
+ ],
+ "8:79": [
+  {
+   "from": "ulation was 252,379.{{sic}} chiefly Pathan and ",
+   "to": "ulation was 252,379, chiefly Pathan and ",
+   "why": "the book's own misprint, corrected (marked by Wikisource)"
+  }
+ ],
+ "13:671": [
+  {
+   "from": "ydromel, is maufactured{{sic|hide=y}} by fermenti",
+   "to": "ydromel, is manufactured by fermenti",
+   "why": "the book's own misprint, corrected (marked by Wikisource)"
+  }
+ ],
+ "17:889": [
+  {
+   "from": "orship. His\n''magnum opus'' in{{sic}} his\n''Life of M",
+   "to": "orship. His\n''magnum opus'' is his\n''Life of M",
+   "why": "the book's own misprint, corrected (marked by Wikisource)"
+  }
+ ],
+ "26:995": [
+  {
+   "from": "ribution\nof land{{Sic}} It is supposed",
+   "to": "ribution\nof land. It is supposed",
+   "why": "the book's own misprint, corrected (marked by Wikisource)"
+  }
+ ],
+ "27:44": [
+  {
+   "from": "{{SIC|o on}} blocking",
+   "to": "on blocking",
+   "why": "the book's own misprint, corrected (marked by Wikisource)"
   }
  ]
 }
