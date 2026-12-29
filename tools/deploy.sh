@@ -146,6 +146,9 @@ for f in search-api article-urls typeahead gc-gate build-stamp; do
 done
 aws s3 cp "$SITE/favicon.svg" s3://britannica11.org/favicon.svg \
   --content-type "image/svg+xml" --cache-control "public, max-age=86400"
+# The title page on the home page: the complete edition's EPUB cover.
+aws s3 cp "$SITE/cover.jpg" s3://britannica11.org/cover.jpg \
+  --content-type "image/jpeg" --cache-control "public, max-age=86400"
 # The Greek face (GFS Didot, the engine's pages' @font-face) and its licence.
 # A font's bytes do not change under its name; a new version gets a new name.
 for f in gfs-didot-regular gfs-didot-italic gfs-didot-bold gfs-didot-bold-italic; do
@@ -169,7 +172,7 @@ echo "  Invalidating CloudFront..."
 aws cloudfront create-invalidation --distribution-id E24BJKH0IB4I6 --paths "/*" > /dev/null
 
 echo "  Indexing search (via EC2)..."
-EC2_HOST="ec2-44-222-119-72.compute-1.amazonaws.com"
+EC2_HOST="search.aaronhaspel.com"
 EC2_KEY="${EC2_KEY:-D:/work/web/cloudinstall/britannica11.pem}"
 # Ship the indexer AND markers.py (pure-stdlib) so the EC2 copies match the
 # repo and index_search.py imports the SAME marker->text converter the
