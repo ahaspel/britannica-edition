@@ -173,7 +173,7 @@ aws cloudfront create-invalidation --distribution-id E24BJKH0IB4I6 --paths "/*" 
 
 echo "  Indexing search (via EC2)..."
 EC2_HOST="search.aaronhaspel.com"
-EC2_KEY="${EC2_KEY:-D:/work/web/cloudinstall/britannica11.pem}"
+EC2_KEY="${EC2_KEY:-C:/Users/aaron/.ssh/britannica11.pem}"
 # Ship the indexer AND markers.py (pure-stdlib) so the EC2 copies match the
 # repo and index_search.py imports the SAME marker->text converter the
 # export uses — one definition, no drifting EC2 copy of the strip logic.
