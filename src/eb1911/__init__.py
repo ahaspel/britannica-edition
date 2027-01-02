@@ -232,6 +232,7 @@ EB1911 = Corpus(
     dataset_repo="britannica11/eb1911",
     search_example="waterloo cavalry",
     topics=True,                     # the vol. 29 classified index
+    topics_scans="vol=29&start=893&end=961&label=Classified+Table+of+Contents",
     cover_volumes=frozenset({1}),
     derived_dir="data/derived",
     images_dir="data/images",
