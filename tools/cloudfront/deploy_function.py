@@ -1,5 +1,5 @@
-"""Deploy tools/cloudfront/strip-search-prefix.js to the CloudFront Function of
-the same name — tested BEFORE it goes live.
+"""Deploy tools/cloudfront/strip-search-prefix.js to britannica11.org's search
+function — tested BEFORE it goes live, the book's public search key filled in.
 
     uv run --with boto3 python tools/cloudfront/deploy_function.py          # test only
     uv run --with boto3 python tools/cloudfront/deploy_function.py --publish
@@ -17,7 +17,10 @@ from pathlib import Path
 
 import boto3
 
-NAME = "strip-search-prefix"
+from wikikit.corpora import current_corpus
+
+NAME = "britannica11-org-search"
+ACCOUNT = "personal"            # the AWS profile: the Reference Room's own account
 SOURCE = Path(__file__).with_name("strip-search-prefix.js")
 
 # (method, uri as the viewer sends it) -> expected: forwarded uri, or 403
@@ -43,13 +46,14 @@ def event(method, uri):
                                    "headers": {}, "cookies": {}}}).encode()
 
 
-cf = boto3.client("cloudfront")
+cf = boto3.Session(profile_name=ACCOUNT).client("cloudfront")
+code = SOURCE.read_text(encoding="utf-8").replace("__KEY__", current_corpus().need("search_key")).encode("utf-8")
 live = cf.get_function(Name=NAME, Stage="LIVE")
 print("== current LIVE code (for rollback):\n" + live["FunctionCode"].read().decode())
 desc = cf.describe_function(Name=NAME, Stage="DEVELOPMENT")
 config = desc["FunctionSummary"]["FunctionConfig"]
 etag = desc["ETag"]
-up = cf.update_function(Name=NAME, IfMatch=etag, FunctionCode=SOURCE.read_bytes(),
+up = cf.update_function(Name=NAME, IfMatch=etag, FunctionCode=code,
                         FunctionConfig={"Comment": config.get("Comment", ""),
                                         "Runtime": config["Runtime"]})
 etag = up["ETag"]

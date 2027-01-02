@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Upload one or more HTML files to the britannica11.org S3 bucket and invalidate
+# Upload one or more HTML files to britannica11.org's S3 bucket and invalidate
 # them on CloudFront. Works around Git Bash path-mangling by using a batch JSON
 # for the invalidation.
 #
@@ -14,8 +14,10 @@
 
 set -euo pipefail
 
-BUCKET="britannica11.org"
-DIST_ID="E24BJKH0IB4I6"
+# The Reference Room's own AWS account, whatever this machine's default is.
+export AWS_PROFILE=personal
+BUCKET="britannica11-org-site"
+DIST_ID="E1J1BOGQ2UIMJZ"
 
 if [[ $# -eq 0 ]]; then
   echo "usage: $0 <file.html> [file2.html ...]" >&2

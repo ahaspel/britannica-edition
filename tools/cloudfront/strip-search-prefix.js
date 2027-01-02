@@ -1,5 +1,5 @@
-// CloudFront Function `strip-search-prefix` (viewer-request, cloudfront-js-2.0)
-// on the /search-api/* behaviour of distribution E24BJKH0IB4I6.
+// CloudFront Function `britannica11-org-search` (viewer-request, cloudfront-js-2.0)
+// on the /search-api/* behaviour of distribution E1J1BOGQ2UIMJZ.
 //
 // The behaviour forwards to Meilisearch on the EC2 host.  Until 2026-09-29 this
 // function only stripped the /search-api prefix, so EVERY Meilisearch endpoint
@@ -32,5 +32,7 @@ function handler(event) {
         };
     }
     request.uri = uri;
+    // the key the server knows, whichever one the page was sent with
+    request.headers.authorization = { value: 'Bearer __KEY__' };
     return request;
 }

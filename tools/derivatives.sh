@@ -53,7 +53,9 @@ SAMPLER_VOL=$(uv run python -m wikikit.corpora brand sampler_volume)
 SAMPLER="epub/${SLUG}-vol$(printf '%02d' "$SAMPLER_VOL").epub"
 COMPLETE="epub/${SLUG}.epub"
 SHOP="epub/payhip"
-S3="s3://britannica11.org/download"
+# The Reference Room's own AWS account, whatever this machine's default is.
+export AWS_PROFILE=personal
+S3="s3://britannica11-org-site/download"
 STAMP="uv run python tools/diagnostics/derivative_stamp.py"
 START=$(date +%s)
 elapsed() { local s=$(( $(date +%s) - START )); printf "%d:%02d" $((s/60)) $((s%60)); }
@@ -180,7 +182,7 @@ done
 if [ "$MODE" = publish ] && [[ " $NAMES " =~ \ (corpus|maps|tei|sampler)\  ]]; then
   echo
   echo "  Invalidating CloudFront /download/* ..."
-  aws cloudfront create-invalidation --distribution-id E24BJKH0IB4I6 --paths "/download/*" > /dev/null
+  aws cloudfront create-invalidation --distribution-id E1J1BOGQ2UIMJZ --paths "/download/*" > /dev/null
 fi
 echo
 echo "============================================"

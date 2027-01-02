@@ -31,6 +31,9 @@ MAPS_JSON=$(uv run python -m wikikit.corpora data maps.json)
 # --delete, and an empty root must stop the deploy, not point it elsewhere.
 : "${DERIVED:?no output root}" "${IMAGES:?no image root}" "${MAPS_JSON:?}"
 EXPORT_DIR="$DERIVED/articles"
+# The Reference Room's own AWS account, whatever this machine's default is.
+export AWS_PROFILE=personal
+BUCKET="britannica11-org-site"
 START=$(date +%s)
 elapsed() { local s=$(( $(date +%s) - START )); printf "%d:%02d" $((s/60)) $((s%60)); }
 
@@ -53,7 +56,7 @@ echo "  Uploading articles to S3..."
 # contributors.json are rewritten every deploy, so they MUST revalidate (no-cache).
 # Shipping them cacheable is what broke navigation for returning users on 2026-07-15: browsers held
 # the pre-deploy index/contributors and resolved every link to a now-deleted old filename.
-aws s3 sync "$EXPORT_DIR" s3://britannica11.org/data/articles/ --delete \
+aws s3 sync "$EXPORT_DIR" s3://$BUCKET/data/articles/ --delete \
   --cache-control "public, max-age=31536000, immutable" \
   --exclude "index.json" --exclude "contributors.json"
 # index.json (~18.6MB) exceeds CloudFront's 10MB on-the-fly gzip cap, so it was
@@ -63,12 +66,12 @@ aws s3 sync "$EXPORT_DIR" s3://britannica11.org/data/articles/ --delete \
 # HTTP client, and fetch().json() decompresses transparently — no viewer change.
 # ~18.6MB -> ~2.6MB.  Keeps no-cache (the object is still rewritten every deploy).
 gzip -9 -c "$EXPORT_DIR/index.json" > "$EXPORT_DIR/index.json.gz"
-aws s3 cp "$EXPORT_DIR/index.json.gz" s3://britannica11.org/data/articles/index.json \
+aws s3 cp "$EXPORT_DIR/index.json.gz" s3://$BUCKET/data/articles/index.json \
   --cache-control "no-cache" --content-type "application/json" \
   --content-encoding "gzip"
 rm -f "$EXPORT_DIR/index.json.gz"
 # contributors.json (1.9MB) is under the cap → CloudFront already brotli's it.
-aws s3 cp "$EXPORT_DIR/contributors.json" s3://britannica11.org/data/articles/contributors.json \
+aws s3 cp "$EXPORT_DIR/contributors.json" s3://$BUCKET/data/articles/contributors.json \
   --cache-control "no-cache" --content-type "application/json"
 
 # Images and scans are static assets.  Always upload with a sensible
@@ -81,11 +84,11 @@ echo "  Uploading images to S3..."
 # Don't pass --content-type for the images dir — files are mixed
 # jpg/png/gif and the sync command would force one type for all.
 # aws s3 sync auto-detects content-type from extension by default.
-aws s3 sync "$IMAGES/" s3://britannica11.org/data/images/ \
+aws s3 sync "$IMAGES/" s3://$BUCKET/data/images/ \
   --size-only \
   --cache-control "public, max-age=300, must-revalidate"
 echo "  Uploading scans to S3..."
-aws s3 sync "$DERIVED/scans/" s3://britannica11.org/data/scans/ \
+aws s3 sync "$DERIVED/scans/" s3://$BUCKET/data/scans/ \
   --size-only \
   --cache-control "public, max-age=300, must-revalidate" \
   --content-type "image/jpeg"
@@ -94,11 +97,11 @@ echo "  Uploading derived JSON (printed pages, scan map, classified TOC) — no-
 # Regenerated every deploy and read client-side to build links/pages, so they MUST
 # revalidate (no-cache) — a stale copy of these is how returning users broke on 2026-07-15.
 for j in printed_pages printed_pages_leaf scan_map classified_toc fm_first_content volumes; do
-  aws s3 cp "$DERIVED/$j.json" "s3://britannica11.org/data/$j.json" \
+  aws s3 cp "$DERIVED/$j.json" "s3://$BUCKET/data/$j.json" \
     --content-type "application/json" --cache-control "no-cache"
 done
 # maps.json is hand-curated source (lives at data/maps.json, not data/derived/)
-aws s3 cp "$MAPS_JSON" s3://britannica11.org/data/maps.json \
+aws s3 cp "$MAPS_JSON" s3://$BUCKET/data/maps.json \
   --content-type "application/json" --cache-control "no-cache"
 
 # Regenerate the corpus fingerprint HERE, immediately before shipping it, so the
@@ -133,7 +136,7 @@ echo "  Uploading viewer (HTML + JS = no-cache; content isn't hashed yet, so rev
 for f in viewer index search scans maps contributors home preface topics \
          ancillary ancillary-prefatory-note ancillary-index-preface ancillary-abbreviations \
          about download; do
-  aws s3 cp "$SITE/$f.html" "s3://britannica11.org/$f.html" \
+  aws s3 cp "$SITE/$f.html" "s3://$BUCKET/$f.html" \
     --content-type "text/html; charset=utf-8" --cache-control "no-cache"
 done
 # build-stamp.js carries the corpus fingerprint the viewer appends to article
@@ -141,53 +144,42 @@ done
 # the previous build's URL, which is precisely the immutable-cache staleness the
 # stamp exists to defeat.
 for f in search-api article-urls typeahead gc-gate build-stamp; do
-  aws s3 cp "$SITE/$f.js" "s3://britannica11.org/$f.js" \
+  aws s3 cp "$SITE/$f.js" "s3://$BUCKET/$f.js" \
     --content-type "application/javascript" --cache-control "no-cache"
 done
-aws s3 cp "$SITE/favicon.svg" s3://britannica11.org/favicon.svg \
+aws s3 cp "$SITE/favicon.svg" s3://$BUCKET/favicon.svg \
   --content-type "image/svg+xml" --cache-control "public, max-age=86400"
 # The title page on the home page: the complete edition's EPUB cover.
-aws s3 cp "$SITE/cover.jpg" s3://britannica11.org/cover.jpg \
+aws s3 cp "$SITE/cover.jpg" s3://$BUCKET/cover.jpg \
   --content-type "image/jpeg" --cache-control "public, max-age=86400"
 # The Greek face (GFS Didot, the engine's pages' @font-face) and its licence.
 # A font's bytes do not change under its name; a new version gets a new name.
 for f in gfs-didot-regular gfs-didot-italic gfs-didot-bold gfs-didot-bold-italic; do
-  aws s3 cp "$SITE/$f.woff2" "s3://britannica11.org/$f.woff2" \
+  aws s3 cp "$SITE/$f.woff2" "s3://$BUCKET/$f.woff2" \
     --content-type "font/woff2" --cache-control "public, max-age=2592000"
 done
-aws s3 cp "$SITE/gfs-didot-OFL.txt" s3://britannica11.org/gfs-didot-OFL.txt \
+aws s3 cp "$SITE/gfs-didot-OFL.txt" s3://$BUCKET/gfs-didot-OFL.txt \
   --content-type "text/plain; charset=utf-8" --cache-control "public, max-age=86400"
 
 echo "  Uploading Reader's Guide (72 pages + 1 image)..."
 for f in "$SITE"/readers-guide.html \
          "$SITE"/readers-guide-part-*.html \
          "$SITE"/readers-guide-ch*.html; do
-  aws s3 cp "$f" "s3://britannica11.org/$(basename "$f")" \
+  aws s3 cp "$f" "s3://$BUCKET/$(basename "$f")" \
     --content-type "text/html; charset=utf-8" \
     --cache-control "no-cache"
 done
-aws s3 cp "$SITE/readers-guide-i_008.jpg" s3://britannica11.org/readers-guide-i_008.jpg
+aws s3 cp "$SITE/readers-guide-i_008.jpg" s3://$BUCKET/readers-guide-i_008.jpg
 
 echo "  Invalidating CloudFront..."
-aws cloudfront create-invalidation --distribution-id E24BJKH0IB4I6 --paths "/*" > /dev/null
+aws cloudfront create-invalidation --distribution-id E1J1BOGQ2UIMJZ --paths "/*" > /dev/null
 
 echo "  Indexing search (via EC2)..."
-EC2_HOST="search.aaronhaspel.com"
-EC2_KEY="${EC2_KEY:-C:/Users/aaron/.ssh/britannica11.pem}"
-# Ship the indexer AND markers.py (pure-stdlib) so the EC2 copies match the
-# repo and index_search.py imports the SAME marker->text converter the
-# export uses — one definition, no drifting EC2 copy of the strip logic.
-# Both are the ENGINE's: ask the installed wikikit where they live.
-MARKERS_PY=$(uv run python -c "import wikikit.markers as m; print(m.__file__)")
-: "${MARKERS_PY:?cannot locate wikikit.markers}"
-INDEXER_PY="$(dirname "$MARKERS_PY")/site/index_search.py"
-[ -f "$INDEXER_PY" ] || { echo "no $INDEXER_PY"; exit 1; }
-scp -i "$EC2_KEY" \
-  "$INDEXER_PY" \
-  "$MARKERS_PY" \
-  ec2-user@"$EC2_HOST":~/
-ssh -i "$EC2_KEY" ec2-user@"$EC2_HOST" \
-  "aws s3 sync s3://britannica11.org/data/articles/ ~/articles/ --delete --quiet && MEILI_MASTER_KEY=\"\$(cat ~/.meili_master_key)\" MEILI_INDEX=articles python3 ~/index_search.py"
+# The engine's own indexing, the same for every book: it sends the articles and
+# the engine's indexer together, so the server keeps no copy of either that drifts.
+SEARCH_HOST="${SEARCH_HOST:-search.referenceroom.org}" \
+EC2_KEY="${EC2_KEY:-C:/Users/aaron/.ssh/britannica11.pem}" \
+  uv run --no-sync --with boto3 python -m wikikit.site.publish --search
 
 echo "  Deploy complete. [$(elapsed)]"
 

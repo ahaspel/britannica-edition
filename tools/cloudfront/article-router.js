@@ -1,5 +1,5 @@
 // CloudFront Function (viewer-request event) for britannica11.org  /article/*  routing.
-// Deploy: replace the existing `article-rewrite` function on distribution E24BJKH0IB4I6
+// Deploy: replace the existing `britannica11-org-pages` function on distribution E1J1BOGQ2UIMJZ
 // with this, and re-associate it to the default behavior's viewer-request. Runtime:
 // cloudfront-js-2.0 (needs the `crypto` module).  NOT runnable against localhost — validate
 // in the CloudFront console test tab; the hash math is unit-checked against Python below.
